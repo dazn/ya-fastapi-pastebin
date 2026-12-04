@@ -294,6 +294,12 @@
     }
   });
 
+  textarea.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.isComposing || event.shiftKey ||
+        event.ctrlKey || event.altKey || event.metaKey) return;
+    event.preventDefault();
+    if (!event.repeat && !submit.disabled) form.requestSubmit(submit);
+  });
   textarea.addEventListener('input', updateState);
   fileInput.addEventListener('change', () => {
     status.textContent = '';
