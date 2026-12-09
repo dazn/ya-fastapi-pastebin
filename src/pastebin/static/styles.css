@@ -1,0 +1,87 @@
+:root { color-scheme: light dark; }
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+  max-width: 48rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+h1 { font-size: 1.4rem; margin: 0 0 1rem; }
+form {
+  display: grid;
+  gap: .6rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 2px dashed #888;
+  border-radius: .4rem;
+}
+form.drag-over { border-color: Highlight; background: #8882; }
+#file-help { margin: 0; font-size: .9rem; }
+textarea {
+  width: 100%;
+  min-height: 7rem;
+  box-sizing: border-box;
+  padding: .5rem;
+  font: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  resize: vertical;
+}
+.row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+button { font: inherit; padding: .4rem 1.2rem; cursor: pointer; }
+button:disabled { cursor: default; opacity: .5; }
+#status { color: #d33; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+li { border: 1px solid #8884; border-radius: .4rem; overflow: hidden; }
+li.empty { border: none; opacity: .6; }
+li header {
+  display: flex;
+  align-items: center;
+  font-size: .85rem;
+  opacity: .75;
+  padding: .3rem .7rem;
+  border-bottom: 1px solid #8884;
+  background: #8881;
+}
+li header time {
+  margin-inline-end: .75rem;
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  flex: none;
+  gap: .75rem;
+}
+.actions button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: .25rem;
+  color: inherit;
+  background: transparent;
+}
+.actions button:hover { background: #8882; }
+.actions button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.actions .delete:hover, .actions .delete:focus-visible { color: #d33; }
+.actions svg { width: 1.2rem; height: 1.2rem; }
+.copy-status { overflow-wrap: anywhere; }
+.copy-status:not(:empty) { margin-inline-start: .75rem; }
+.clipboard-text {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+li .body { padding: .6rem .7rem; }
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

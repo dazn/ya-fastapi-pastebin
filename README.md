@@ -2,14 +2,14 @@
 
 A tiny pastebin for the local network, built with [FastAPI](https://fastapi.tiangolo.com/) and managed with [uv](https://docs.astral.sh/uv/).
 
-Open `/` in a browser to get a paste form (plain text **or** one file) followed by every
-previous paste, newest first. Text is shown verbatim; files are download links. The whole
-page is a single HTML file with inline CSS and vanilla JavaScript.
+Open `/` in a browser to get a paste form (plain text or one file) followed by
+previous pastes, newest first. Text appears verbatim, and files appear as download links.
+FastAPI serves `index.html` at `/` and serves the stylesheet (`styles.css`) and vanilla
+JavaScript (`app.js`) under `/static` on the same origin.
 
-Drop one file anywhere inside the paste form (including the text box), or use
-**Choose File**, then click **Paste** to upload it. Clear any entered text before
-selecting a file. Dropping another file replaces the selection; folders and multiple
-files are rejected. Files are limited to 100 MiB.
+Drop a file inside the paste form (including the text box), or use
+"Choose File" to upload. Clear any entered text before
+selecting a file. Dropping another file replaces the selection. Only one file allowed at a time, files are limited to 100 MiB.
 
 ## Running on the LAN
 
@@ -39,11 +39,11 @@ PASTEBIN_PORT=8080 docker compose up --build -d
 ```
 
 The container runs as the unprivileged UID/GID `10001:10001`. Paste data is stored at
-`/data` in the container, backed by a Docker volume whose exact name is `pastefiles`.
-Compose creates the volume if it does not exist and reuses it on subsequent runs. An
-existing populated volume must be readable and writable by UID/GID `10001:10001`.
+`/data` in the container, backed by a Docker volume named `pastefiles`.
+Compose creates the volume if it doesn't exist and reuses it on subsequent runs. An
+existing volume must be readable and writable by UID/GID `10001:10001`.
 
-Useful operating commands:
+Useful commands:
 
 ```sh
 docker compose ps
@@ -76,7 +76,7 @@ put it behind an authenticated reverse proxy before exposing it more broadly.
 
 ## Storage
 
-Pastes live as plain files in one flat directory.
+Pastes live as files in one flat directory.
 
 - `PASTEBIN_STORAGE_DIR` selects the directory (default: `./storage`, relative to the
   current working directory; created on startup).

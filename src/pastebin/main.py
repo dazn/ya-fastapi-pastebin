@@ -10,6 +10,7 @@ from urllib.parse import quote
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -73,6 +74,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="Pastebin", lifespan=lifespan)
 app.add_middleware(UploadBodyLimitMiddleware, max_bytes=MAX_UPLOAD_BODY_BYTES)
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 def get_storage(request: Request) -> Storage:

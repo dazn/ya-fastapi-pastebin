@@ -1,3 +1,4 @@
+import re
 import time
 from pathlib import Path
 from urllib.parse import quote
@@ -9,12 +10,23 @@ import pastebin.main as main_module
 from pastebin.main import app
 
 
-def test_index_is_single_self_contained_html(client: TestClient) -> None:
+def test_index_loads_same_origin_frontend_assets(client: TestClient) -> None:
     r = client.get("/")
     assert r.status_code == 200
     assert r.headers["content-type"].startswith("text/html")
-    assert "<style>" in r.text and "<script>" in r.text
+    assert '<link rel="stylesheet" href="/static/styles.css">' in r.text
+    assert '<script src="/static/app.js" defer></script>' in r.text
+    assert not re.search(r"<style\b", r.text, re.IGNORECASE)
+    assert len(re.findall(r"<script\b", r.text, re.IGNORECASE)) == 1
     assert "http://" not in r.text and "https://" not in r.text  # no external assets
+
+    css = client.get("/static/styles.css")
+    assert css.status_code == 200
+    assert css.headers["content-type"].split(";", 1)[0] == "text/css"
+
+    js = client.get("/static/app.js")
+    assert js.status_code == 200
+    assert js.headers["content-type"].split(";", 1)[0] in {"text/javascript", "application/javascript"}
 
 
 def test_list_empty(client: TestClient) -> None:
@@ -196,13 +208,14 @@ def test_env_var_selects_storage_dir(tmp_path: Path, monkeypatch: pytest.MonkeyP
 
 def test_index_includes_accessible_delete_behavior(client: TestClient) -> None:
     html = client.get("/").text
+    js = client.get("/static/app.js").text
 
-    assert "class=\"delete\"" in html
-    assert "setAttribute('aria-label', deleteLabel)" in html
-    assert "deleteButton.title = deleteLabel" in html
-    assert "encodeURIComponent(paste.name)" in html
-    assert "method: 'DELETE'" in html
-    assert "button.disabled = true" in html
-    assert "button.disabled = false" in html
-    assert "node.remove()" in html
-    assert "Delete failed for" in html
+    assert 'class="delete"' in html
+    assert "setAttribute('aria-label', deleteLabel)" in js
+    assert "deleteButton.title = deleteLabel" in js
+    assert "encodeURIComponent(paste.name)" in js
+    assert "method: 'DELETE'" in js
+    assert "button.disabled = true" in js
+    assert "button.disabled = false" in js
+    assert "node.remove()" in js
+    assert "Delete failed for" in js
